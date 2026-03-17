@@ -1,50 +1,35 @@
-# Welcome to your Expo app 👋
+# FR Maps System — Front mobile
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Application Expo Router pour le projet de gestion de lieux favoris.
 
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Lancer
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Backend
 
-## Learn more
+Configure l'URL du backend dans l'écran **Réglages**.
 
-To learn more about developing your project with Expo, look at the following resources:
+Exemples :
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- Android Emulator : `http://10.0.2.2:8080`
+- iOS Simulator / Web : `http://localhost:8080`
 
-## Join the community
+## Fonctionnalités intégrées
 
-Join our community of developers creating universal apps.
+- Authentification register / login
+- Dashboard des lieux
+- Carte OpenStreetMap avec `react-native-maps`
+- Collections par tag
+- Gestion des tokens ACL
+- Ajout de sources externes
+- Agrégation des lieux partagés
+- Écran réglages avec persistance locale
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Remarque
+
+Le front inclut déjà le formulaire de création de lieu via `POST /api/places`, mais si le contrôleur n'est pas encore branché côté backend, l'écran te le signalera.
+>>>>>>> 6598903 (version1 de front)
