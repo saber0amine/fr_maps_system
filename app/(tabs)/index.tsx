@@ -54,7 +54,7 @@ export default function HomeScreen() {
   }, [places, sharedPlaces, query]);
 
   return (
-    <AuthGate>
+    <View>
       <Screen>
         <AppTitle>Mes lieux</AppTitle>
         <StatsRow items={[{ label: 'Lieux', value: places.length }, { label: 'Collections', value: collectionsCount }, { label: 'Sources', value: sharedPlaces.length }]} />
@@ -79,6 +79,6 @@ export default function HomeScreen() {
           <EmptyState title="Aucun lieu" description="Ajoute un lieu ou connecte une source externe." />
         )}
       </Screen>
-    </AuthGate>
+    </View>
   );
 }

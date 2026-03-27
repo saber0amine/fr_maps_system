@@ -79,7 +79,7 @@ export default function CollectionsScreen() {
   };
 
   return (
-    <AuthGate>
+    <View>
       <Screen>
         <AppTitle>Collections</AppTitle>
         {loading && !collections.length ? (
@@ -132,6 +132,6 @@ export default function CollectionsScreen() {
           </>
         )}
       </Screen>
-    </AuthGate>
+    </View>
   );
 }

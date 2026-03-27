@@ -29,7 +29,7 @@ export default function SettingsScreen() {
   };
 
   return (
-    <AuthGate>
+    <View>
       <Screen>
         <AppTitle>Réglages</AppTitle>
         <AppBody>{session?.username}</AppBody>
@@ -40,6 +40,6 @@ export default function SettingsScreen() {
           <AppButton title="Se déconnecter" variant="ghost" onPress={handleLogout} />
         </View>
       </Screen>
-    </AuthGate>
+    </View>
   );
 }

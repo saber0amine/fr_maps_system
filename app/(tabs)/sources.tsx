@@ -49,7 +49,7 @@ export default function SourcesScreen() {
   };
 
   return (
-    <AuthGate>
+    <View>
       <Screen>
         <AppTitle>Sources externes</AppTitle>
         <AppBody>Ajoute une source et récupère les lieux partagés.</AppBody>
@@ -63,6 +63,6 @@ export default function SourcesScreen() {
         {savedSources.length ? <View style={{ gap: 12 }}>{savedSources.map((item, index) => <SourceCard key={`${item.serverUrl}-${index}`} source={item} />)}</View> : null}
         {aggregated.length ? <View style={{ gap: 12 }}>{aggregated.map((place) => <PlaceCard key={place.id} place={place} onPress={() => router.push({ pathname: '/place/[id]', params: { id: place.id, payload: JSON.stringify(place) } })} />)}</View> : <EmptyState title="Aucune donnée" description="Enregistre une source puis lance la synchronisation." />}
       </Screen>
-    </AuthGate>
+    </View>
   );
 }

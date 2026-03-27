@@ -64,7 +64,7 @@ export default function TokensScreen() {
   };
 
   return (
-    <AuthGate>
+    <View>
       <Screen>
         <AppTitle>Tokens</AppTitle>
         <View style={{ gap: 12 }}>
@@ -82,6 +82,6 @@ export default function TokensScreen() {
           <EmptyState title="Aucun token" description="Crée un token pour partager un accès." />
         )}
       </Screen>
-    </AuthGate>
+    </View>
   );
 }

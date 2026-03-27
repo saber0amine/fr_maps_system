@@ -12,27 +12,41 @@ import MapContent from '@/src/features/map/MapContent';
 export default function MapScreen() {
   const { session, baseUrl } = useAuth();
   const [places, setPlaces] = useState<Place[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   useFocusEffect(
     React.useCallback(() => {
-      (async () => {
-        if (!session) return;
+      if (!session) return;
+
+      let isActive = true;
+
+      const fetchData = async () => {
         setLoading(true);
         try {
           const data = await fetchDashboardData(baseUrl, session.token);
-          setPlaces([...data.places, ...data.sharedPlaces]);
+          if (isActive) {
+            setPlaces([...data.places, ...data.sharedPlaces]);
+          }
         } catch (error) {
-          Alert.alert('Carte indisponible', error instanceof Error ? error.message : 'Erreur inconnue');
+          Alert.alert(
+            'Carte indisponible',
+            error instanceof Error ? error.message : 'Erreur inconnue'
+          );
         } finally {
-          setLoading(false);
+          if (isActive) setLoading(false);
         }
-      })();
+      };
+
+      fetchData();
+
+      return () => {
+        isActive = false;
+      };
     }, [session?.token, baseUrl])
   );
 
   return (
-    <AuthGate>
+    <View style={{ flex: 1 }}>
       <Screen scroll={false} contentStyle={{ padding: 0 }}>
         {loading ? (
           <View style={styles.center}>
@@ -42,7 +56,7 @@ export default function MapScreen() {
           <MapContent places={places} />
         )}
       </Screen>
-    </AuthGate>
+    </View>
   );
 }
 
